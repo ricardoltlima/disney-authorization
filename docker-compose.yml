@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: disney_mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_DATABASE: disney_auth
+      MYSQL_USER: disney
+      MYSQL_PASSWORD: disneypass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mariadb_data:

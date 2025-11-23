@@ -1,0 +1,95 @@
+spring:
+  application:
+    name:
+      authService
+
+  profiles:
+    active: local   # default profile when none specified
+
+  main:
+    web-application-type: reactive
+
+jwt:
+  secret: "sU3PzkZuJ6srkVb8x4LZ8M7HqaqdZ5kUeREu0o2JjJ8="
+  expiration-ms: 86400000
+
+
+---
+
+# Local (developer machine)
+spring:
+  config:
+    activate:
+      on-profile: local
+  r2dbc:
+    url: r2dbc:mariadb://localhost:3306/disney_auth
+    username: root
+    password: admin
+  datasource:
+    url: jdbc:mariadb://localhost:3306/disney_auth
+    username: root
+    password: admin
+    driver-class-name: org.mariadb.jdbc.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8081
+  address: 0.0.0.0
+
+logging:
+  level:
+    root: INFO
+
+---
+
+# Dev environment (example)
+spring:
+  config:
+    activate:
+      on-profile: dev
+  r2dbc:
+    url: r2dbc:mariadb://${DEV_DB_HOST:dev-db-host}:3306/disney_auth
+    username: ${DEV_DB_USER:disney}
+    password: ${DEV_DB_PASSWORD:disneypass}
+  flyway:
+    enabled: true
+
+server:
+  port: 8081
+
+---
+
+# QA environment
+spring:
+  config:
+    activate:
+      on-profile: qa
+  r2dbc:
+    url: r2dbc:mariadb://${QA_DB_HOST:qa-db-host}:3306/disney_auth
+    username: ${QA_DB_USER:disney}
+    password: ${QA_DB_PASSWORD:disneypass}
+  flyway:
+    enabled: true
+
+server:
+  port: 8081
+
+---
+
+# Prod environment
+spring:
+  config:
+    activate:
+      on-profile: prod
+  r2dbc:
+    url: r2dbc:mariadb://${PROD_DB_HOST:prod-db-host}:3306/disney_auth
+    username: ${PROD_DB_USER:disney}
+    password: ${PROD_DB_PASSWORD:disneypass}
+  flyway:
+    enabled: true
+
+server:
+  port: 8081
+
